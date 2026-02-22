@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import axios from 'axios'
 import { AUTH_TOKEN_KEY } from '@/lib/clio'
 
@@ -167,7 +168,12 @@ export default function ActivitiesPage() {
               {activities.map((a) => (
                 <tr key={a.id} className="hover:bg-slate-50/50">
                   <td className="whitespace-nowrap px-4 py-3 font-mono text-sm text-slate-800">
-                    {a.id}
+                    <Link
+                      href={`/dashboard/activities/${a.id}`}
+                      className="text-amber-600 hover:underline"
+                    >
+                      {a.id}
+                    </Link>
                   </td>
                   <td className="px-4 py-3 text-sm text-slate-700">{a.type ?? '—'}</td>
                   <td className="whitespace-nowrap px-4 py-3 text-sm text-slate-700">
