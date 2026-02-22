@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import axios from 'axios'
 import { AUTH_TOKEN_KEY } from '@/lib/clio'
 
@@ -171,7 +172,12 @@ export default function MattersPage() {
                     {m.id}
                   </td>
                   <td className="px-4 py-3 text-sm text-slate-700">
-                    {m.display_number ?? '—'}
+                    <Link
+                      href={`/dashboard/matters/${m.id}`}
+                      className="text-amber-600 hover:underline"
+                    >
+                      {m.display_number ?? m.custom_number ?? m.id}
+                    </Link>
                   </td>
                   <td className="max-w-xs truncate px-4 py-3 text-sm text-slate-700">
                     {m.description ?? '—'}
