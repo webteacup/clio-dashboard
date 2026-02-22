@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import axios from 'axios'
 import { AUTH_TOKEN_KEY } from '@/lib/clio'
 
@@ -167,7 +168,14 @@ export default function ContactsPage() {
                   <td className="whitespace-nowrap px-4 py-3 font-mono text-sm text-slate-800">
                     {c.id}
                   </td>
-                  <td className="px-4 py-3 text-sm text-slate-700">{c.name ?? '—'}</td>
+                  <td className="px-4 py-3 text-sm text-slate-700">
+                    <Link
+                      href={`/dashboard/contacts/${c.id}`}
+                      className="text-amber-600 hover:underline"
+                    >
+                      {c.name ?? '—'}
+                    </Link>
+                  </td>
                   <td className="px-4 py-3 text-sm text-slate-700">{c.type ?? '—'}</td>
                   <td className="max-w-xs truncate px-4 py-3 text-sm text-slate-700">
                     {c.primary_email_address ?? '—'}
